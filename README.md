@@ -4,7 +4,7 @@ Reproducible R code, dataset, simulation outputs, LaTeX tables, and figures for 
 
 > Prass, T. S., Pumi, G., Taufemback, C. G., & Carlos, J. H. (2025). *Positive time series regression models: theoretical and computational aspects*. **Computational Statistics**, 40(3), 1185–1215. https://doi.org/10.1007/s00180-024-01531-z
 
-Implements the Positive Time Series Regression (PTSR) package examples, Monte Carlo simulation study (under correct specification and distributional misspecification), São Paulo daily temperature application, and Supplementary Material density figures using the [PTSR](https://CRAN.R-project.org/package=PTSR) package.
+Implements the Positive Time Series Regression (PTSR) package examples, Monte Carlo simulation study (under correct specification and distributional misspecification), São Paulo daily temperature application, and Supplementary Material density figures using the [PTSR](https://github.com/tsprass/PTSR) package.
 
 > **Status:** All package-example, simulation, application, and Supplementary Material scripts (`00` through `04`), pre-computed outputs, LaTeX tables, and figures have been reviewed and verified.
 
@@ -56,7 +56,7 @@ Pre-computed simulation and application outputs are already included in `results
 ## Requirements
 
 - **R** (`>= 4.0`)
-- **[PTSR](https://CRAN.R-project.org/package=PTSR)** (Prass, Carlos, & Taufemback, 2025; tested with `0.1.3`)
+- **[PTSR](https://github.com/tsprass/PTSR)** (Prass, Carlos, & Taufemback, 2025; tested with `0.1.3`)
 - **CRAN packages:**
 
 ```r
