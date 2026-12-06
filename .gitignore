@@ -1,0 +1,11 @@
+# R artifacts
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+Rplots.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
