@@ -30,7 +30,12 @@ dir.create("results", showWarnings = FALSE, recursive = TRUE)
 # ------------------------------------------------------------------------------
 # 1. Load data and construct seasonal harmonic covariates
 # ------------------------------------------------------------------------------
-n_cores <- max(1L, min(7L, parallel::detectCores() - 1L))
+n_cores <- 7L # Number of CPU cores for parallel execution (or max(1L, parallel::detectCores() - 1L))
+# Optional CLI override: Rscript "03 - application_estimation.R" [n_cores]
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) >= 1L && nzchar(args[1L])) {
+  n_cores <- max(1L, min(as.integer(args[1L]), parallel::detectCores()))
+}
 
 data <- read.table("data/clima_sp.csv", header = TRUE, sep = ",")
 h    <- 333L

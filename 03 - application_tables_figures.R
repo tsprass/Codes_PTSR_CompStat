@@ -23,6 +23,13 @@ dir.create("figures", showWarnings = FALSE, recursive = TRUE)
 dir.create("tables",  showWarnings = FALSE, recursive = TRUE)
 dir.create("results", showWarnings = FALSE, recursive = TRUE)
 
+n_cores <- 7L # Number of CPU cores for parallel execution (or max(1L, parallel::detectCores() - 1L))
+# Optional CLI override: Rscript "03 - application_tables_figures.R" [n_cores]
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) >= 1L && nzchar(args[1L])) {
+  n_cores <- max(1L, min(as.integer(args[1L]), parallel::detectCores()))
+}
+
 # ------------------------------------------------------------------------------
 # 1. Load data and generate Figure 3 (ts.pdf)
 # ------------------------------------------------------------------------------
@@ -168,12 +175,12 @@ if (file.exists(cache_file)) {
     LN = list(ddist = d.logNorm, p = 3L, q = 0L, link2 = "log",      varphi0 = 0.0003)
   )
 
-  n_cores <- max(1L, min(3L, parallel::detectCores() - 1L))
-  cl <- parallel::makeCluster(n_cores)
+  n_cl <- min(n_cores, length(t4_specs))
+  cl <- parallel::makeCluster(n_cl)
   doParallel::registerDoParallel(cl)
   on.exit(parallel::stopCluster(cl), add = TRUE)
 
-  cat(sprintf("Fitting the 3 Table 4 models in parallel (%d cores)...\n", n_cores))
+  cat(sprintf("Fitting the 3 Table 4 models in parallel (%d cores)...\n", n_cl))
   t4_list <- foreach(
     nm = names(t4_specs),
     .packages = "PTSR"

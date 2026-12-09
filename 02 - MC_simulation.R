@@ -31,7 +31,12 @@ dir.create("results", showWarnings = FALSE, recursive = TRUE)
 # ------------------------------------------------------------------------------
 # Simulation settings
 # ------------------------------------------------------------------------------
-n_cores          <- max(1L, min(7L, parallel::detectCores() - 1L))
+n_cores          <- 7L # Number of CPU cores for parallel execution (or max(1L, parallel::detectCores() - 1L))
+# Optional CLI override: Rscript "02 - MC_simulation.R" [n_cores]
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) >= 1L && nzchar(args[1L])) {
+  n_cores <- max(1L, min(as.integer(args[1L]), parallel::detectCores()))
+}
 n_rep            <- 1000L
 scenarios_to_run <- c("BP", "G", "LN")
 
